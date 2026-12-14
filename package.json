@@ -1,0 +1,68 @@
+{
+  "name": "trae-html-toggle",
+  "displayName": "HTML 源码/渲染切换",
+  "description": "在编辑器标题栏提供一键开关，在文本编辑器与 Office Viewer 渲染视图之间切换 HTML",
+  "version": "0.1.5",
+  "publisher": "ajgeg",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ajgeg/trae-html-toggle.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ajgeg/trae-html-toggle/issues"
+  },
+  "homepage": "https://github.com/ajgeg/trae-html-toggle#readme",
+  "keywords": [
+    "html",
+    "preview",
+    "toggle",
+    "trae",
+    "office-viewer"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "extensionDependencies": [
+    "cweijan.vscode-office"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "traeHtmlToggle.toggle",
+        "title": "HTML: 切换源码/渲染",
+        "icon": "$(eye)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "traeHtmlToggle.toggle",
+        "key": "ctrl+alt+h",
+        "when": "resourceExtname == '.html'"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "traeHtmlToggle.toggle",
+          "when": "resourceExtname == '.html'",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "traeHtmlToggle.toggle",
+          "when": "resourceExtname == '.html'",
+          "group": "navigation@1"
+        }
+      ]
+    }
+  }
+}
